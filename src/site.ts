@@ -1,10 +1,10 @@
 // Everything personal lives here. Leave a link as '' to hide it.
 export const site = {
-  name: 'Your Name',
+  name: 'Farouk Shoucair',
   // The sentence under your name on the home page.
   intro: 'Robotics engineer working on [your focus]. Looking for [type of role] from [date].',
   // Shown in Google results and link previews.
-  description: 'Robotics projects by Your Name.',
+  description: 'Robotics projects by Farouk Shoucair.',
 
   // The About section: one string per paragraph.
   about: [
@@ -17,10 +17,9 @@ export const site = {
     { area: 'Software', items: 'Languages, ROS 2, simulation, vision' },
   ],
 
-  email: 'you@example.com',
-  github: 'https://github.com/your-username',
-  linkedin: '',
-  youtube: '',
+  email: 'shoucair.farouk@gmail.com',
+  github: 'https://github.com/faroukshoucair',
+  linkedin: 'https://www.linkedin.com/in/farouk-shoucair-84a678342',
   // Employers look for this first. Put your CV in the public folder, then write its file name here, e.g. 'cv.pdf'.
   cv: '',
 };
