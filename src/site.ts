@@ -15,8 +15,8 @@ export const site = {
   school: {
     name: 'The University of Texas at Dallas',
     photoAlt: 'The University of Texas at Dallas campus',
-    degree: '[Your degree]',
-    graduation: '[Month and year]',
+    degree: 'Computer Engineering',
+    graduation: '2028',
     gpa: '[Your GPA]',
   },
   skills: [
