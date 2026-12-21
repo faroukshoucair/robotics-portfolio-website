@@ -11,10 +11,19 @@ export const site = {
     'Write two or three sentences about yourself: what you study or do, and which part of robotics you enjoy most.',
     'Then say what you want to work on next, where you are based and when you can start.',
   ],
+  // Leave any of these as '' to hide that row. The photo is src/assets/school.jpg.
+  school: {
+    name: 'The University of Texas at Dallas',
+    photoAlt: 'The University of Texas at Dallas campus',
+    degree: '[Your degree]',
+    graduation: '[Month and year]',
+    gpa: '[Your GPA]',
+  },
   skills: [
-    { area: 'Mechanical', items: 'Your CAD tools, 3D printing, machining' },
-    { area: 'Electronics', items: 'Microcontrollers, PCB design, motor control' },
-    { area: 'Software', items: 'Languages, ROS 2, simulation, vision' },
+    { area: 'Languages', items: '[Such as Python, C++]' },
+    { area: 'Frameworks', items: '[Such as ROS 2, OpenCV]' },
+    { area: 'Embedded', items: '[Such as STM32, ESP32, Arduino]' },
+    { area: 'Hardware', items: '[Such as CAD, 3D printing, PCB design]' },
   ],
 
   email: 'shoucair.farouk@gmail.com',

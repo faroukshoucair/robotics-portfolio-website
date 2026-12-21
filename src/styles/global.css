@@ -32,10 +32,8 @@ a { color: inherit; text-underline-offset: .2em; }
 .site-header nav { display: flex; gap: 1.5rem; }
 .home { font-weight: 700; }
 
-.site-footer { margin-top: 4rem; border-top: 1px solid var(--rule); background: #15181b; color: #f1f3f4; }
-.site-footer .wrap { padding-block: 3.5rem; }
-.site-footer ul { list-style: none; padding: 0; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.email { display: inline-block; margin-top: .75rem; font-size: 1.25rem; overflow-wrap: anywhere; }
+.contact { padding-bottom: 5rem; }
+.contact ul { margin-top: 1.5rem; }
 
 /* Ruled label/value table, like the title block on an engineering drawing */
 .facts { border-top: 3px solid var(--ink); align-self: start; }

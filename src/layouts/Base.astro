@@ -1,18 +1,19 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import ContactLinks from '../components/ContactLinks.astro';
+import { profilePhoto } from '../images';
 import { site, url } from '../site';
 
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = site.description, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Robotics`;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const contact = [
-  ['GitHub', site.github],
-  ['LinkedIn', site.linkedin],
-  ['YouTube', site.youtube],
-  ['CV', site.cv && url(site.cv)],
-].filter(([, href]) => href);
+// The browser tab icon is made from your profile photo.
+const icon = (size: number) =>
+  getImage({ src: profilePhoto, width: size, height: size, fit: 'cover', format: 'png' });
+const [tabIcon, phoneIcon] = await Promise.all([icon(64), icon(180)]);
 ---
 <!doctype html>
 <html lang="en">
@@ -27,7 +28,8 @@ const contact = [
     {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={tabIcon.src} />
+    <link rel="apple-touch-icon" href={phoneIcon.src} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -35,20 +37,17 @@ const contact = [
       <div class="wrap">
         <a class="home" href={url()}>{site.name}</a>
         <nav aria-label="Main">
-          <a href={url('#projects')}>Projects</a>
           <a href={url('#about')}>About</a>
+          <a href={url('#projects')}>Projects</a>
           {site.cv && <a href={url(site.cv)}>CV</a>}
           <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer id="contact" class="site-footer">
-      <div class="wrap">
-        <h2>Contact</h2>
-        {site.email && <a class="email" href={`mailto:${site.email}`}>{site.email}</a>}
-        <ul>{contact.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
-      </div>
+    <footer id="contact" class="wrap section contact">
+      <h2>Contact</h2>
+      <ContactLinks showEmail />
     </footer>
   </body>
 </html>

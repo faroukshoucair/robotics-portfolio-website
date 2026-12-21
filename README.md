@@ -20,9 +20,11 @@ npm run dev
 
 | To change | Edit |
 |---|---|
-| Name, intro, about, skills, links | `src/site.ts` |
+| Name, intro, about, school, skills, links | `src/site.ts` |
 | A project | `src/content/projects/<project>/index.md` |
 | A project's main photo | `cover.jpg` in the same folder (about 1600 x 1000) |
+| Your photo, also used as the browser tab icon | Add `src/assets/profile.jpg` (square works best) |
+| School photo | Add `src/assets/school.jpg` |
 | Your CV | Put the PDF in `public/`, then set `cv` in `src/site.ts` |
 | Colours | The variables at the top of `src/styles/global.css` |
 
