@@ -1,0 +1,88 @@
+---
+// A two-link robot arm that reaches for the visitor's pointer using real
+// inverse kinematics. Change the link lengths here and the maths follows.
+const L1 = 190;
+const L2 = 160;
+---
+<svg class="arm" viewBox="0 0 520 470" data-l1={L1} data-l2={L2} aria-hidden="true">
+  <path class="ink" d="M170 470v-34q0-14 14-14h92q14 0 14 14v34z" />
+  <path class="ink" d="M200 424l12-54h36l12 54z" />
+  <g class="shoulder" transform="translate(230 360) rotate(-112)">
+    <path class="body" d={`M0-27L${L1}-19V19L0 27z`} />
+    <path class="line" d={`M44-9H${L1 - 40}M44 9H${L1 - 40}`} />
+    <g class="elbow" transform={`translate(${L1} 0) rotate(98)`}>
+      <path class="body" d={`M0-19L${L2}-12V12L0 19z`} />
+      <g class="wrist" transform={`translate(${L2} 0) rotate(104)`}>
+        <path class="grip" d="M0 0H22M22-20V20M22-20H48L56-12M22 20H48L56 12" />
+        <circle class="joint" r="15" /><circle class="ink" r="4" />
+      </g>
+      <circle class="joint" r="24" /><circle class="ink" r="7" />
+    </g>
+    <circle class="joint" r="33" /><circle class="ink" r="10" />
+  </g>
+</svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.arm');
+  const area = svg?.closest<HTMLElement>('.hero');
+  if (svg && area) {
+    const L1 = Number(svg.dataset.l1);
+    const L2 = Number(svg.dataset.l2);
+    const base = { x: 230, y: 360 };
+    const part = (name: string) => svg.querySelector(`.${name}`)!;
+    const [shoulder, elbow, wrist] = ['shoulder', 'elbow', 'wrist'].map(part);
+    const deg = 180 / Math.PI;
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+    // Where the wrist is now, and where it is heading. Matches the drawn pose.
+    const start = -112 / deg;
+    const bend = 98 / deg;
+    const now = {
+      x: L1 * Math.cos(start) + L2 * Math.cos(start + bend),
+      y: L1 * Math.sin(start) + L2 * Math.sin(start + bend),
+    };
+    const goal = { ...now };
+    let frame = 0;
+
+    const pose = () => {
+      // Law of cosines gives the elbow angle; the shoulder follows from it.
+      const d2 = now.x ** 2 + now.y ** 2;
+      const b = Math.acos(clamp((d2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2), -1, 1));
+      const a = Math.atan2(now.y, now.x) - Math.atan2(L2 * Math.sin(b), L1 + L2 * Math.cos(b));
+      shoulder.setAttribute('transform', `translate(${base.x} ${base.y}) rotate(${a * deg})`);
+      elbow.setAttribute('transform', `translate(${L1} 0) rotate(${b * deg})`);
+      // Keep the gripper pointing straight down.
+      wrist.setAttribute('transform', `translate(${L2} 0) rotate(${90 - (a + b) * deg})`);
+    };
+
+    const step = () => {
+      now.x += (goal.x - now.x) * 0.12;
+      now.y += (goal.y - now.y) * 0.12;
+      pose();
+      frame = Math.hypot(goal.x - now.x, goal.y - now.y) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    area.addEventListener('pointermove', (e) => {
+      const matrix = svg.getScreenCTM();
+      if (still.matches || !matrix) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+      // Aim the fingertips at the pointer, staying above the floor, to the
+      // right of the base and within reach.
+      const x = clamp(p.x - base.x, 70, 330);
+      const y = clamp(p.y - 56 - base.y, -300, 30);
+      const scale = clamp(Math.hypot(x, y), 120, L1 + L2 - 6) / Math.hypot(x, y);
+      goal.x = x * scale;
+      goal.y = y * scale;
+      frame ||= requestAnimationFrame(step);
+    });
+  }
+</script>
+
+<style>
+  .arm { display: block; width: 100%; height: auto; overflow: visible; }
+  .ink { fill: var(--on-signal); }
+  .body, .joint { fill: var(--signal); stroke: var(--on-signal); stroke-width: 5; stroke-linejoin: round; }
+  .line, .grip { fill: none; stroke: var(--on-signal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .grip { stroke-width: 8; }
+</style>

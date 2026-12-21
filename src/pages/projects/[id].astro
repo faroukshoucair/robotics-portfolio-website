@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ModelViewer from '../../components/ModelViewer.astro';
+import { getProjects } from '../../projects';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const preview = await getImage({ src: data.cover, width: 1200, format: 'jpg' });
+const facts = [
+  ['Year', data.year],
+  ['Role', data.role],
+  ['Team', data.team],
+  ['Status', data.status],
+  ['Built with', data.tools.join(', ')],
+  ...data.results.map(({ label, value }) => [label, value]),
+].filter(([, value]) => value);
+---
+<Base title={data.title} description={data.summary} image={preview.src}>
+  <article>
+    <header class="wrap">
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </header>
+
+    <div class="wrap media">
+      {data.youtube ? (
+        <iframe src={`https://www.youtube-nocookie.com/embed/${data.youtube}`} title={`Video of ${data.title}`}
+          allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      ) : data.clip ? (
+        <video src={url(data.clip)} poster={preview.src} aria-label={data.coverAlt} controls muted loop playsinline preload="metadata"></video>
+      ) : (
+        <Image src={data.cover} alt={data.coverAlt} widths={[640, 1120, 1600]} sizes="(min-width: 1180px) 1120px, 100vw" loading="eager" />
+      )}
+    </div>
+
+    <div class="wrap columns">
+      {(facts.length > 0 || data.links.length > 0) && (
+        <aside aria-label="Project facts">
+          <dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          {data.links.length > 0 && (
+            <ul>{data.links.map((link) => <li><a class="button" href={link.url}>{link.label}</a></li>)}</ul>
+          )}
+        </aside>
+      )}
+      <div class="body">
+        <div class="prose"><Content /></div>
+        {data.model && <ModelViewer src={data.model} title={data.title} />}
+      </div>
+    </div>
+  </article>
+
+  {next && (
+    <nav class="wrap next" aria-label="More projects">
+      <a href={url(`projects/${next.id}/`)}>Next project: {next.data.title}</a>
+      <a href={url('#projects')}>All projects</a>
+    </nav>
+  )}
+</Base>
+
+<style>
+  header { padding-block: 3.5rem 2.5rem; }
+  h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1; max-width: 18ch; }
+  header p { font-size: 1.25rem; margin-top: 1rem; max-width: 52ch; }
+  .media :is(iframe, video, img) { display: block; width: 100%; height: auto; border: 0; background: var(--panel); }
+  .media iframe { aspect-ratio: 16 / 9; }
+  .media img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .columns { display: grid; gap: 2.5rem; padding-block: 3rem; }
+  .body { display: grid; gap: 2.5rem; min-width: 0; align-content: start; }
+  aside ul { list-style: none; padding: 0; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem 3.5rem; }
+  .next a:first-child { font-weight: 700; }
+  @media (min-width: 900px) {
+    .columns { grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; }
+    aside { order: 2; align-self: start; position: sticky; top: 2rem; }
+  }
+</style>

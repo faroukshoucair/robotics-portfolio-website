@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { url } from '../site';
+
+interface Props { project: CollectionEntry<'projects'>; lead?: boolean }
+const { project, lead = false } = Astro.props;
+const { title, summary, cover, coverAlt, tools, draft } = project.data;
+---
+<article class:list={['card', { lead }]}>
+  <Image src={cover} alt={coverAlt} widths={[480, 800, 1200]} loading={lead ? 'eager' : 'lazy'}
+    sizes={lead ? '(min-width: 800px) 660px, 100vw' : '(min-width: 800px) 540px, 100vw'} />
+  <div>
+    <h3><a href={url(`projects/${project.id}/`)}>{title}</a>{draft && ' (draft)'}</h3>
+    <p>{summary}</p>
+    {tools.length > 0 && <p class="tools">{tools.join(', ')}</p>}
+  </div>
+</article>
+
+<style>
+  .card { position: relative; display: grid; gap: 1.25rem; align-content: start; }
+  .card :global(img) { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+  h3 { font-size: 1.5rem; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover h3 a { text-decoration: underline; text-decoration-thickness: .1em; }
+  .card:focus-within { outline: 3px solid var(--ink); outline-offset: 6px; }
+  h3 a:focus-visible { outline: none; }
+  p { margin-top: .5rem; max-width: 48ch; }
+  .tools { color: var(--muted); font-size: .9375rem; }
+  @media (min-width: 800px) {
+    .lead { grid-column: 1 / -1; grid-template-columns: 3fr 2fr; gap: 2.5rem; align-items: end; }
+    .lead h3 { font-size: 2.25rem; }
+  }
+</style>

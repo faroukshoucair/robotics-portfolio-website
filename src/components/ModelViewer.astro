@@ -1,0 +1,25 @@
+---
+import { url } from '../site';
+interface Props { src: string; title: string }
+const { src, title } = Astro.props;
+---
+<figure>
+  <model-viewer src={url(src)} alt={`3D model of ${title}`} camera-controls touch-action="pan-y" shadow-intensity="0.6"></model-viewer>
+  <figcaption>Drag to rotate, scroll or pinch to zoom.</figcaption>
+</figure>
+
+<script>
+  // The viewer is large, so only fetch it once the model is nearly on screen.
+  const viewer = document.querySelector('model-viewer');
+  if (viewer) {
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import('@google/model-viewer');
+    }, { rootMargin: '300px' }).observe(viewer);
+  }
+</script>
+
+<style>
+  model-viewer { display: block; width: 100%; height: clamp(320px, 55vw, 520px); background: var(--panel); }
+</style>
