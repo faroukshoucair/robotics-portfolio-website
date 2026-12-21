@@ -20,7 +20,7 @@ const links = [
 <ul>
   {links.map(({ icon, label, href }) => (
     <li>
-      <a href={href}>
+      <a class="lift" href={href}>
         <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={icon} /></svg>
         <span>{label}</span>
       </a>
@@ -30,8 +30,7 @@ const links = [
 
 <style>
   ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
-  a { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 2px solid; font-weight: 650; text-decoration: none; }
-  a:hover span { text-decoration: underline; }
+  a { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 2px solid; border-radius: 8px; font-weight: 650; text-decoration: none; }
   svg { flex: none; }
   span { overflow-wrap: anywhere; }
 </style>

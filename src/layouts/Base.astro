@@ -1,19 +1,13 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import ContactLinks from '../components/ContactLinks.astro';
-import { profilePhoto } from '../images';
 import { site, url } from '../site';
 
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = site.description, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Robotics`;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-// The browser tab icon is made from your profile photo.
-const icon = (size: number) =>
-  getImage({ src: profilePhoto, width: size, height: size, fit: 'cover', format: 'png' });
-const [tabIcon, phoneIcon] = await Promise.all([icon(64), icon(180)]);
 ---
 <!doctype html>
 <html lang="en">
@@ -28,8 +22,7 @@ const [tabIcon, phoneIcon] = await Promise.all([icon(64), icon(180)]);
     {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/png" sizes="64x64" href={tabIcon.src} />
-    <link rel="apple-touch-icon" href={phoneIcon.src} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

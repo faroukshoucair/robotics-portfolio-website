@@ -50,7 +50,7 @@ const facts = [
         <aside aria-label="Project facts">
           <dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {data.links.length > 0 && (
-            <ul>{data.links.map((link) => <li><a class="button" href={link.url}>{link.label}</a></li>)}</ul>
+            <ul>{data.links.map((link) => <li><a class="button lift" href={link.url}>{link.label}</a></li>)}</ul>
           )}
         </aside>
       )}

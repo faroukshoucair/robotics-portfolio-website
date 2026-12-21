@@ -8,6 +8,9 @@
   --ink: light-dark(#15181b, #f1f3f4);
   --muted: light-dark(#59626a, #a5afb7);
   --rule: light-dark(#c9d0d5, #3d454c);
+  --box: light-dark(#fff, #1f2428);
+  --shadow: 0 2px 10px light-dark(rgb(21 24 27 / .12), rgb(0 0 0 / .4));
+  --shadow-lifted: 0 16px 36px light-dark(rgb(21 24 27 / .22), rgb(0 0 0 / .65));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +44,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .facts dt { color: var(--muted); }
 .facts dd { font-variant-numeric: tabular-nums; }
 
-.button { display: inline-block; padding: .55rem 1.1rem; background: var(--signal); color: var(--on-signal); font-weight: 650; text-decoration: none; }
+.button { display: inline-block; border-radius: 8px; padding: .55rem 1.1rem; background: var(--signal); color: var(--on-signal); font-weight: 650; text-decoration: none; }
 .button:hover { text-decoration: underline; }
 
 .prose { max-width: 65ch; }
@@ -54,5 +57,22 @@ a { color: inherit; text-underline-offset: .2em; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: .5rem 1.25rem .5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
 figcaption { color: var(--muted); font-size: .9375rem; margin-top: .5rem; }
+
+/* Boxes, and the motion shared by boxes and buttons */
+.box { background: var(--box); border-radius: 12px; box-shadow: var(--shadow); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift { transition: scale .25s ease-out, box-shadow .25s ease-out; }
+  .lift:hover { scale: 1.03; box-shadow: var(--shadow-lifted); }
+  a.lift:hover { scale: 1.07; }
+}
+
+/* Boxes rise into place as you scroll to them, in browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes reveal { from { opacity: 0; translate: 0 40px; } }
+  }
+}
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
