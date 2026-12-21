@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import ContactLinks from '../components/ContactLinks.astro';
+import { favicon } from '../favicon';
 import { site, url } from '../site';
 
 interface Props { title?: string; description?: string; image?: string }
@@ -22,7 +23,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    {favicon && <link rel="icon" type={favicon.type} href={url(favicon.path)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

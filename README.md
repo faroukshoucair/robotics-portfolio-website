@@ -25,7 +25,7 @@ npm run dev
 | A project's main photo | `cover.jpg` in the same folder (about 1600 x 1000) |
 | Your photo | Add `src/assets/profile.jpg` (square works best) |
 | School photo | Add `src/assets/school.jpg` (shown as a circle) |
-| Browser tab icon | `public/favicon.svg` |
+| Browser tab icon | `public/favicon.png` (or `.svg`, `.ico`; keep only one) |
 | Your CV | Put the PDF in `public/`, then set `cv` in `src/site.ts` |
 | Colours | The variables at the top of `src/styles/global.css` |
 
