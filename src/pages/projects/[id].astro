@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ModelViewer from '../../components/ModelViewer.astro';
+import { githubIcon } from '../../icons';
 import { getProjects } from '../../projects';
 import { url } from '../../site';
 
@@ -50,7 +51,12 @@ const facts = [
         <aside aria-label="Project facts">
           <dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {data.links.length > 0 && (
-            <ul>{data.links.map((link) => <li><a class="button lift" href={link.url}>{link.label}</a></li>)}</ul>
+            <ul>{data.links.map((link) => <li><a class="button lift" href={link.url}>
+                {new URL(link.url).hostname === 'github.com' && (
+                  <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={githubIcon} /></svg>
+                )}
+                {link.label}
+              </a></li>)}</ul>
           )}
         </aside>
       )}
