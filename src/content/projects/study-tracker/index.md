@@ -1,7 +1,7 @@
 ---
 title: Study Tracker
 summary: A full-stack web app I built and use every day to track the amount of time I spend studying/working.
-order: 2
+order: 3
 cover: ./cover.png
 coverAlt: The Study Tracker calendar, with each day colored by hours studied (sample data)
 youtube: "9pk5rLZ0pXE"

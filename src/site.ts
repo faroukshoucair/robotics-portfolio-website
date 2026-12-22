@@ -9,7 +9,7 @@ export const site = {
   // The About section: one string per paragraph.
   about: [
   "I'm a junior Computer Engineering student at The University of Texas at Dallas, graduating in 2028. I like working where software meets hardware, and I'm especially interested in embodied AI: robots that can sense, learn and act in the physical world.",
-  "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I also worked on a TurtleBot that navigates to a goal in simulation with ROS2 and Gazebo, where I wrote the node that monitors the robot's speed from odometry data and checks it stays within a set limit.",
+  "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I'm now working on a robot arm that follows instructions in everyday language and recovers when something goes wrong.",
   "Next semester, I'm joining a Texas Instruments-funded lab to research WiFi sensing. I'm looking for a summer 2027 internship in embedded, robotics or AI software.",
 ],
   // Leave a row as '' to hide it, or honors as [] to hide that list.

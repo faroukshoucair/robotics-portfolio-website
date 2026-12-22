@@ -1,7 +1,7 @@
 ---
 title: Vision-Language-Action Robotic Manipulation
 summary: Coming soon. A robot arm that follows instructions in everyday language and recovers when something goes wrong.
-order: 3
+order: 4
 cover: ./cover.png
 coverAlt: Drawing of a robot arm reaching for a block, with an arrow showing it trying again
 status: In progress
