@@ -4,6 +4,7 @@ summary: A 3D-printed hand that copies my hand movements in real time using a we
 order: 1
 cover: ./cover.png
 coverAlt: Illustration of the 21 hand landmarks the software tracks
+youtube: q1gdQnROxeQ
 year: "Dec. 2026"
 status: Completed
 tools: [Python, MediaPipe, OpenCV, C++, Arduino]
