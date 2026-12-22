@@ -43,11 +43,12 @@ export const site = {
       ],
     },
   ],
+  // Icons to choose from: code, robot, chip, tools.
   skills: [
-  { area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
-  { area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
-  { area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
-  { area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
+  { icon: 'code', area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
+  { icon: 'robot', area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
+  { icon: 'chip', area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
+  { icon: 'tools', area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
 ],
 
   email: 'shoucair.farouk@gmail.com',
