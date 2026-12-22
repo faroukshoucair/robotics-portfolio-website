@@ -19,10 +19,16 @@ export const site = {
     degree: 'Computer Engineering',
     graduation: 'December 2028',
     gpa: '4.0',
+    // One line each. Leave the list empty, [], to hide this section.
+    honors: [
+      "Dean's List (Spring 2026)",
+      'Level 1 Comet Transfer Scholarship',
+      'PTK Transfer Scholarship',
+    ],
   },
   skills: [
   { area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
-  { area: 'Robotics and AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
+  { area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
   { area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
   { area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
 ],
@@ -30,7 +36,8 @@ export const site = {
   email: 'shoucair.farouk@gmail.com',
   github: 'https://github.com/faroukshoucair',
   linkedin: 'https://www.linkedin.com/in/farouk-shoucair-84a678342',
-  cv: 'cv.pdf',
+  // The PDF's file name in the public folder.
+  resume: 'Farouk-Shoucair-Resume.pdf',
 };
 
 // Builds links that still work when the site sits in a sub-folder.

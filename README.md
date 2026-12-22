@@ -26,7 +26,8 @@ npm run dev
 | Your photo | Add `src/assets/profile.jpg` (square works best) |
 | School photo | Add `src/assets/school.jpg` (shown as a circle) |
 | Browser tab icon | `public/favicon.png` (or `.svg`, `.ico`; keep only one) |
-| Your CV | Put the PDF in `public/`, then set `cv` in `src/site.ts` |
+| Your resume | Replace the PDF in `public/`, keeping its name, or set `resume` in `src/site.ts` |
+| Honors and scholarships | `honors` in `src/site.ts` |
 | Colours | The variables at the top of `src/styles/global.css` |
 
 ### Add a project

@@ -41,6 +41,12 @@ const skills = site.skills.filter(({ items }) => items);
         <dl class="facts">
           {facts.map(({ area, items }) => <div><dt>{area}</dt><dd>{items}</dd></div>)}
         </dl>
+        {school.honors.length > 0 && (
+          <div class="honors">
+            <h4>Honors and scholarships</h4>
+            <ul>{school.honors.map((honor) => <li>{honor}</li>)}</ul>
+          </div>
+        )}
       </div>
     </div>
     <h3 class="skills-title">Skills</h3>
@@ -67,6 +73,9 @@ const skills = site.skills.filter(({ items }) => items);
   .about { display: grid; gap: 2rem 2.5rem; margin-top: 2rem; }
   .school { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
   .school-photo { flex: none; width: 88px; height: 88px; border-radius: 50%; box-shadow: var(--shadow); }
+  .honors { margin-top: 1.5rem; }
+  .honors h4 { font-size: 1.0625rem; font-weight: 700; }
+  .honors ul { margin-top: .4rem; padding-left: 1.2rem; }
   .skills-title { font-size: 1.25rem; margin-top: 3rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
   .skills div { padding: 1.25rem; }
