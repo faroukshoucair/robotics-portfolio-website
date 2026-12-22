@@ -23,14 +23,14 @@ const facts = [
 <div>
   <div class="heading">
     <Image class="photo" src={photo} alt={photoAlt} width={104} densities={[1, 2]} />
-    <h3>{name}</h3>
+    <h4>{name}</h4>
   </div>
   <dl class="facts">
     {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
   {honors.length > 0 && (
     <>
-      <h4>Honors and scholarships</h4>
+      <h5>Honors and scholarships</h5>
       <ul>{honors.map((honor) => <li>{honor}</li>)}</ul>
     </>
   )}
@@ -40,6 +40,7 @@ const facts = [
   .heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
   /* Shows the whole logo, on white so dark lettering also reads in dark mode */
   .photo { flex: none; width: 104px; height: 104px; object-fit: contain; background: #fff; border-radius: 50%; box-shadow: var(--shadow); }
-  h4 { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; }
+  h4 { font-size: 1.125rem; font-weight: 750; font-stretch: 115%; line-height: 1.2; text-wrap: balance; }
+  h5 { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; }
   ul { margin-top: .4rem; padding-left: 1.2rem; }
 </style>
