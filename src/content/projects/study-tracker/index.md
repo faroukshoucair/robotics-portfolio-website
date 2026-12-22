@@ -4,6 +4,7 @@ summary: A full-stack web app I built and use every day to track the amount of t
 order: 3
 cover: ./cover.png
 coverAlt: The Study Tracker calendar, with each day colored by hours studied (sample data)
+youtube: "9pk5rLZ0pXE"
 year: "June – Aug. 2026"
 status: Completed, in daily use
 tools: [Python, FastAPI, SQLAlchemy, SQLite, JavaScript, HTML/CSS]
