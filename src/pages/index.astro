@@ -8,11 +8,12 @@ import { profilePhoto, schoolPhoto } from '../images';
 import { getProjects } from '../projects';
 import { site } from '../site';
 const projects = await getProjects();
-const { school } = site;
+const { school, previousSchool } = site;
 const facts = [
   { area: 'Degree', items: school.degree },
   { area: 'Graduation', items: school.graduation },
   { area: 'GPA', items: school.gpa },
+  { area: 'Coursework', items: school.coursework },
 ].filter(({ items }) => items);
 const skills = site.skills.filter(({ items }) => items);
 ---
@@ -47,6 +48,13 @@ const skills = site.skills.filter(({ items }) => items);
             <ul>{school.honors.map((honor) => <li>{honor}</li>)}</ul>
           </div>
         )}
+        {previousSchool.name && (
+          <div class="previous">
+            <h3>{previousSchool.name}</h3>
+            <p>{previousSchool.details}</p>
+            <p>{previousSchool.honors}</p>
+          </div>
+        )}
       </div>
     </div>
     <h3 class="skills-title">Skills</h3>
@@ -76,6 +84,8 @@ const skills = site.skills.filter(({ items }) => items);
   .honors { margin-top: 1.5rem; }
   .honors h4 { font-size: 1.0625rem; font-weight: 700; }
   .honors ul { margin-top: .4rem; padding-left: 1.2rem; }
+  .previous { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .previous h3 { font-size: 1.0625rem; margin-bottom: .4rem; }
   .skills-title { font-size: 1.25rem; margin-top: 3rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
   .skills div { padding: 1.25rem; }

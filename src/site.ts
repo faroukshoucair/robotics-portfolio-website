@@ -19,12 +19,19 @@ export const site = {
     degree: 'Computer Engineering',
     graduation: 'December 2028',
     gpa: '4.0',
+    coursework: 'Data Structures & Algorithms, Digital Systems, Linear Algebra',
     // One line each. Leave the list empty, [], to hide this section.
     honors: [
       "Dean's List (Spring 2026)",
       'Level 1 Comet Transfer Scholarship',
       'PTK Transfer Scholarship',
     ],
+  },
+  // Shown in small below your main school. Leave the name as '' to hide it.
+  previousSchool: {
+    name: 'Collin College',
+    details: 'Associate of Science, 2025. GPA: 4.0',
+    honors: "Phi Theta Kappa Honor Society, President's List (three semesters)",
   },
   skills: [
   { area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
