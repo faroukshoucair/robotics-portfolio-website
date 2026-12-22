@@ -22,7 +22,7 @@ export const site = {
       degree: 'Computer Engineering',
       graduation: 'December 2028',
       gpa: '4.0',
-      coursework: 'Data Structures & Algorithms, Digital Systems, Linear Algebra',
+      coursework: 'Data Structures & Algorithms, Circuit Analysis, Linear Algebra',
       honors: [
         "Dean's List (Spring 2026)",
         'Level 1 Comet Transfer Scholarship',
@@ -38,8 +38,8 @@ export const site = {
       gpa: '4.0',
       coursework: '',
       honors: [
-        'Phi Theta Kappa Honor Society',
         "President's List (Spring 2024, Fall 2024, Spring 2025)",
+        'Phi Theta Kappa Honor Society',
       ],
     },
   ],
