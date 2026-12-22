@@ -1,0 +1,44 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  photo: ImageMetadata;
+  name: string;
+  photoAlt: string;
+  degree: string;
+  graduation: string;
+  gpa: string;
+  coursework: string;
+  honors: string[];
+}
+const { photo, name, photoAlt, degree, graduation, gpa, coursework, honors } = Astro.props;
+const facts = [
+  ['Degree', degree],
+  ['Graduation', graduation],
+  ['GPA', gpa],
+  ['Coursework', coursework],
+].filter(([, value]) => value);
+---
+<div>
+  <div class="heading">
+    <Image class="photo" src={photo} alt={photoAlt} width={88} height={88} fit="cover" densities={[1, 2]} />
+    <h3>{name}</h3>
+  </div>
+  <dl class="facts">
+    {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+  {honors.length > 0 && (
+    <>
+      <h4>Honors and scholarships</h4>
+      <ul>{honors.map((honor) => <li>{honor}</li>)}</ul>
+    </>
+  )}
+</div>
+
+<style>
+  .heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .photo { flex: none; width: 88px; height: 88px; border-radius: 50%; box-shadow: var(--shadow); }
+  h4 { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; }
+  ul { margin-top: .4rem; padding-left: 1.2rem; }
+</style>

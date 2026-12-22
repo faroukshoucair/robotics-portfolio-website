@@ -4,17 +4,11 @@ import Base from '../layouts/Base.astro';
 import Arm from '../components/Arm.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { profilePhoto, schoolPhoto } from '../images';
+import School from '../components/School.astro';
+import { pick, profilePhoto } from '../images';
 import { getProjects } from '../projects';
 import { site } from '../site';
 const projects = await getProjects();
-const { school, previousSchool } = site;
-const facts = [
-  { area: 'Degree', items: school.degree },
-  { area: 'Graduation', items: school.graduation },
-  { area: 'GPA', items: school.gpa },
-  { area: 'Coursework', items: school.coursework },
-].filter(({ items }) => items);
 const skills = site.skills.filter(({ items }) => items);
 ---
 <Base>
@@ -32,30 +26,9 @@ const skills = site.skills.filter(({ items }) => items);
 
   <section id="about" class="wrap section">
     <h2>About me</h2>
-    <div class="about">
-      <div class="prose">{site.about.map((text) => <p>{text}</p>)}</div>
-      <div>
-        <div class="school">
-          <Image class="school-photo" src={schoolPhoto} alt={school.photoAlt} width={88} height={88} fit="cover" densities={[1, 2]} />
-          <h3>{school.name}</h3>
-        </div>
-        <dl class="facts">
-          {facts.map(({ area, items }) => <div><dt>{area}</dt><dd>{items}</dd></div>)}
-        </dl>
-        {school.honors.length > 0 && (
-          <div class="honors">
-            <h4>Honors and scholarships</h4>
-            <ul>{school.honors.map((honor) => <li>{honor}</li>)}</ul>
-          </div>
-        )}
-        {previousSchool.name && (
-          <div class="previous">
-            <h3>{previousSchool.name}</h3>
-            <p>{previousSchool.details}</p>
-            <p>{previousSchool.honors}</p>
-          </div>
-        )}
-      </div>
+    <div class="prose about">{site.about.map((text) => <p>{text}</p>)}</div>
+    <div class="schools">
+      {site.schools.map(({ photo, ...school }) => <School {...school} photo={pick(photo)} />)}
     </div>
     <h3 class="skills-title">Skills</h3>
     <dl class="skills">
@@ -78,14 +51,8 @@ const skills = site.skills.filter(({ items }) => items);
   .intro p { margin-block: 1.25rem 2rem; font-size: 1.25rem; max-width: 34ch; }
   .photo { display: block; width: 184px; height: 184px; border-radius: 50%; margin-bottom: 1.5rem; border: 4px solid var(--on-signal); box-shadow: 0 14px 34px rgb(0 0 0 / .4); }
   h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1; }
-  .about { display: grid; gap: 2rem 2.5rem; margin-top: 2rem; }
-  .school { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
-  .school-photo { flex: none; width: 88px; height: 88px; border-radius: 50%; box-shadow: var(--shadow); }
-  .honors { margin-top: 1.5rem; }
-  .honors h4 { font-size: 1.0625rem; font-weight: 700; }
-  .honors ul { margin-top: .4rem; padding-left: 1.2rem; }
-  .previous { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-  .previous h3 { font-size: 1.0625rem; margin-bottom: .4rem; }
+  .about { margin-top: 1.5rem; max-width: 78ch; }
+  .schools { display: grid; gap: 3rem 2.5rem; margin-top: 3rem; }
   .skills-title { font-size: 1.25rem; margin-top: 3rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
   .skills div { padding: 1.25rem; }
@@ -96,6 +63,6 @@ const skills = site.skills.filter(({ items }) => items);
     .hero .wrap { grid-template-columns: 1fr 1fr; min-height: min(620px, 80vh); }
     .intro { padding-block: 3rem; align-self: center; }
     .grid { grid-template-columns: 1fr 1fr; }
-    .about { grid-template-columns: 1fr 1fr; }
+    .schools { grid-template-columns: 1fr 1fr; }
   }
 </style>

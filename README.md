@@ -24,10 +24,10 @@ npm run dev
 | A project | `src/content/projects/<project>/index.md` |
 | A project's main photo | `cover.jpg` in the same folder (about 1600 x 1000) |
 | Your photo | Add `src/assets/profile.jpg` (square works best) |
-| School photo | Add `src/assets/school.jpg` (shown as a circle) |
+| School photos | Add `src/assets/school.jpg` (UTD) and `src/assets/collin.jpg`, shown as circles |
 | Browser tab icon | `public/favicon.png` (or `.svg`, `.ico`; keep only one) |
 | Your resume | Replace the PDF in `public/`, keeping its name, or set `resume` in `src/site.ts` |
-| Honors and scholarships | `honors` in `src/site.ts` |
+| Schools and honors | `schools` in `src/site.ts` |
 | Colours | The variables at the top of `src/styles/global.css` |
 
 ### Add a project

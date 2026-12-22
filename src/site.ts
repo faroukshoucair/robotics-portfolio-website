@@ -12,27 +12,37 @@ export const site = {
   "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I also worked on a TurtleBot that navigates to a goal in simulation with ROS2 and Gazebo, where I wrote the node that monitors the robot's speed from odometry data and checks it stays within a set limit.",
   "Next semester, I'm joining a Texas Instruments-funded lab to research WiFi sensing. I'm looking for a summer 2027 internship in embedded, robotics or AI software.",
 ],
-  // Leave any of these as '' to hide that row. The photo is src/assets/school.jpg.
-  school: {
-    name: 'The University of Texas at Dallas',
-    photoAlt: 'The University of Texas at Dallas logo image',
-    degree: 'Computer Engineering',
-    graduation: 'December 2028',
-    gpa: '4.0',
-    coursework: 'Data Structures & Algorithms, Digital Systems, Linear Algebra',
-    // One line each. Leave the list empty, [], to hide this section.
-    honors: [
-      "Dean's List (Spring 2026)",
-      'Level 1 Comet Transfer Scholarship',
-      'PTK Transfer Scholarship',
-    ],
-  },
-  // Shown in small below your main school. Leave the name as '' to hide it.
-  previousSchool: {
-    name: 'Collin College',
-    details: 'Associate of Science, 2025. GPA: 4.0',
-    honors: "Phi Theta Kappa Honor Society, President's List (three semesters)",
-  },
+  // Leave a row as '' to hide it, or honors as [] to hide that list.
+  // Each photo is a picture in src/assets named after `photo`, such as collin.png.
+  schools: [
+    {
+      photo: 'school',
+      name: 'The University of Texas at Dallas',
+      photoAlt: 'The University of Texas at Dallas logo image',
+      degree: 'Computer Engineering',
+      graduation: 'December 2028',
+      gpa: '4.0',
+      coursework: 'Data Structures & Algorithms, Digital Systems, Linear Algebra',
+      honors: [
+        "Dean's List (Spring 2026)",
+        'Level 1 Comet Transfer Scholarship',
+        'PTK Transfer Scholarship',
+      ],
+    },
+    {
+      photo: 'collin',
+      name: 'Collin College',
+      photoAlt: 'Collin College',
+      degree: 'Associate of Science',
+      graduation: 'December 2025',
+      gpa: '4.0',
+      coursework: '',
+      honors: [
+        'Phi Theta Kappa Honor Society',
+        "President's List (Spring 2024, Fall 2024, Spring 2025)",
+      ],
+    },
+  ],
   skills: [
   { area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
   { area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
