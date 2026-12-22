@@ -43,5 +43,15 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       <h2>Contact</h2>
       <ContactLinks showEmail />
     </footer>
+    <script>
+      // Links to other sites and PDFs open in a new tab. Links within this site don't.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        const isWeb = link.protocol.startsWith('http');
+        if (isWeb && (link.host !== location.host || link.pathname.endsWith('.pdf'))) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+      }
+    </script>
   </body>
 </html>
