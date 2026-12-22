@@ -18,7 +18,7 @@ I time my study/work sessions with a stopwatch and log them with one click. A ca
 
 ## Why I built it
 
-I've tracker my study hours each day since I started college. At first I used pen and paper, coloring each
+I've tracked my study hours each day since I started college. At first I used pen and paper, coloring each
 calender box with a certain color that corresponds to the amount of time I spent studying that day.
 Since I was using a stopwatch then coloring the box in manually, I thought it would be cool to digitalize the
 process and have a tracker that automatically fills in the boxes for me. At the time I couldn't find a website that does this so I decided to build it from scratch.
