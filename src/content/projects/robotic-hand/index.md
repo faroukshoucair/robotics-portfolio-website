@@ -16,6 +16,8 @@ results:
 links:
   - label: Code
     url: https://github.com/faroukshoucair/robotic-hand
+model: models/robotic-hand.glb
+modelNote: Assembled from the printed parts. The servos are simplified, and the cords and wiring are left out.
 ---
 
 ## What it does

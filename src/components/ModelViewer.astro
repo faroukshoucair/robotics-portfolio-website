@@ -1,11 +1,12 @@
 ---
 import { url } from '../site';
-interface Props { src: string; title: string }
-const { src, title } = Astro.props;
+interface Props { src: string; title: string; note?: string }
+const { src, title, note } = Astro.props;
 ---
 <figure>
-  <model-viewer src={url(src)} alt={`3D model of ${title}`} camera-controls touch-action="pan-y" shadow-intensity="0.6"></model-viewer>
-  <figcaption>Drag to rotate, scroll or pinch to zoom.</figcaption>
+  <h2>3D model</h2>
+  <model-viewer src={url(src)} alt={`3D model of ${title}`} camera-controls camera-orbit="-25deg 82deg auto" touch-action="pan-y" shadow-intensity="0.6" exposure="0.6"></model-viewer>
+  <figcaption>Drag to rotate, scroll or pinch to zoom.{note && ` ${note}`}</figcaption>
 </figure>
 
 <script>
@@ -21,5 +22,6 @@ const { src, title } = Astro.props;
 </script>
 
 <style>
+  h2 { font-size: 1.625rem; margin-bottom: 1.1rem; }
   model-viewer { display: block; width: 100%; height: clamp(320px, 55vw, 520px); background: var(--panel); }
 </style>

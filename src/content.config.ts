@@ -18,6 +18,7 @@ const projects = defineCollection({
       youtube: z.string().optional(), // the ID after watch?v=
       clip: z.string().optional(), // a short MP4 in public/, e.g. clips/arm.mp4
       model: z.string().optional(), // a GLB in public/, e.g. models/arm.glb
+      modelNote: z.string().optional(), // shown under the 3D model
 
       // Optional facts
       year: z.coerce.string().optional(),
