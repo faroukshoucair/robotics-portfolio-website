@@ -2,35 +2,35 @@
 export const site = {
   name: 'Farouk Shoucair',
   // The sentence under your name on the home page.
-  intro: 'Robotics engineer working on [your focus]. Looking for [type of role] from [date].',
+  intro: "Junior Computer Engineering student at UT Dallas building robots and the software that runs them. Looking for a summer 2027 internship in embedded software, robotics or AI.",
   // Shown in Google results and link previews.
   description: 'Robotics projects by Farouk Shoucair.',
 
   // The About section: one string per paragraph.
   about: [
-    'Write two or three sentences about yourself: what you study or do, and which part of robotics you enjoy most.',
-    'Then say what you want to work on next, where you are based and when you can start.',
-  ],
+  "I'm a junior Computer Engineering student at The University of Texas at Dallas, graduating in 2028. I like working where software meets hardware, and I'm especially interested in embodied AI: robots that can sense, learn and act in the physical world.",
+  "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I also worked on a TurtleBot that navigates to a goal in simulation with ROS2 and Gazebo, where I wrote the node that monitors the robot's speed from odometry data and checks it stays within a set limit.",
+  "Next semester, I'm joining a Texas Instruments-funded lab to research WiFi sensing. I'm looking for a summer 2027 internship in embedded, robotics or AI software.",
+],
   // Leave any of these as '' to hide that row. The photo is src/assets/school.jpg.
   school: {
     name: 'The University of Texas at Dallas',
-    photoAlt: 'The University of Texas at Dallas campus',
+    photoAlt: 'The University of Texas at Dallas logo image',
     degree: 'Computer Engineering',
-    graduation: '2028',
-    gpa: '[Your GPA]',
+    graduation: 'December 2028',
+    gpa: '4.0',
   },
   skills: [
-    { area: 'Languages', items: '[Such as Python, C++]' },
-    { area: 'Frameworks', items: '[Such as ROS 2, OpenCV]' },
-    { area: 'Embedded', items: '[Such as STM32, ESP32, Arduino]' },
-    { area: 'Hardware', items: '[Such as CAD, 3D printing, PCB design]' },
-  ],
+  { area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
+  { area: 'Robotics and AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
+  { area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
+  { area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
+],
 
   email: 'shoucair.farouk@gmail.com',
   github: 'https://github.com/faroukshoucair',
   linkedin: 'https://www.linkedin.com/in/farouk-shoucair-84a678342',
-  // Employers look for this first. Put your CV in the public folder, then write its file name here, e.g. 'cv.pdf'.
-  cv: '',
+  cv: 'cv.pdf',
 };
 
 // Builds links that still work when the site sits in a sub-folder.
