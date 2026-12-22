@@ -22,7 +22,7 @@ const facts = [
 ---
 <div>
   <div class="heading">
-    <Image class="photo" src={photo} alt={photoAlt} width={88} height={88} fit="cover" densities={[1, 2]} />
+    <Image class="photo" src={photo} alt={photoAlt} width={104} densities={[1, 2]} />
     <h3>{name}</h3>
   </div>
   <dl class="facts">
@@ -38,7 +38,8 @@ const facts = [
 
 <style>
   .heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
-  .photo { flex: none; width: 88px; height: 88px; border-radius: 50%; box-shadow: var(--shadow); }
+  /* Shows the whole logo, on white so dark lettering also reads in dark mode */
+  .photo { flex: none; width: 104px; height: 104px; object-fit: contain; background: #fff; border-radius: 50%; box-shadow: var(--shadow); }
   h4 { margin-top: 1.5rem; font-size: 1.0625rem; font-weight: 700; }
   ul { margin-top: .4rem; padding-left: 1.2rem; }
 </style>
