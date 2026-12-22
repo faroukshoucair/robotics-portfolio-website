@@ -2,8 +2,8 @@
 title: Robotic hand
 summary: A 3D-printed hand that copies my hand movements in real time using a webcam.
 order: 1
-cover: ./cover.png
-coverAlt: Illustration of the 21 hand landmarks the software tracks
+cover: ./cover.jpg
+coverAlt: The robotic hand holding up two fingers in a peace sign
 youtube: q1gdQnROxeQ
 year: "Dec. 2026"
 status: Completed
