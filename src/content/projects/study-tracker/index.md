@@ -1,11 +1,11 @@
 ---
 title: Study Tracker
-summary: A full-stack web app I built and use every day to time my studying and see it on a calendar.
+summary: A full-stack web app I built and use every day to track the amount of time I spend studying/working.
 order: 3
 cover: ./cover.png
 coverAlt: The Study Tracker calendar, with each day colored by hours studied (sample data)
 year: "June – Aug. 2026"
-status: In daily use
+status: Completed, in daily use
 tools: [Python, FastAPI, SQLAlchemy, SQLite, JavaScript, HTML/CSS]
 links:
   - label: Code
@@ -14,24 +14,24 @@ links:
 
 ## What it does
 
-I time my study sessions with a stopwatch and log them with one click. A calendar then colors each day by how long I studied, and hovering over a day shows the exact hours and minutes. The calendar pictured here uses sample data.
+I time my study/work sessions with a stopwatch and log them with one click. A calendar then colors each day by how long I studied, and hovering over a day shows the exact hours and minutes.
 
 ## Why I built it
 
-I've tracked my study hours since I started college, first with pen and paper. I looked for a website that tracked time the way I wanted, couldn't find one, and built my own.
+I've tracker my study hours each day since I started college. At first I used pen and paper, coloring each
+calender box with a certain color that corresponds to the amount of time I spent studying that day.
+Since I was using a stopwatch then coloring the box in manually, I thought it would be cool to digitalize the
+process and have a tracker that automatically fills in the boxes for me. At the time I couldn't find a website that does this so I decided to build it from scratch.
+
 
 ## How it works
 
 1. **Time the session.** The stopwatch runs in the browser, in plain JavaScript.
 2. **Log it.** The page sends the session length to a FastAPI backend.
 3. **Store it.** SQLAlchemy saves each session with its date in a SQLite database.
-4. **Show it.** The calendar page fetches the sessions, adds up the total for each day and picks one of five color levels, from no studying to more than eight hours.
+4. **Show it.** The calendar page fetches the sessions, adds up the total for each day and picks one of five color levels, from no studying to more than eight hours. Transparent represents no time spent studying, green represents less than or equal to 3 hours of study time, yellow represents less than or equal to 6 hours of study time, blue represents less than or equal to 8 hours of study time, and red represents more than 8 hours spend studying.
 
 ## Design choices
-
-### Keeping accurate time
-
-Browser timers can run late, so counting ticks would slowly drift. The stopwatch saves its start time and works out the elapsed time from the computer's clock on every update.
 
 ### Storing sessions, not totals
 
@@ -43,5 +43,4 @@ The server sets each session's date in US Central time, so a late-night session 
 
 ## What's next
 
-- Finish user accounts, so other people can use it too
-- Put it online, as it currently runs on my own computer
+- Release for public use
