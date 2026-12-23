@@ -14,8 +14,10 @@ const { title, summary, cover, coverAlt, tools, draft } = project.data;
     <h3><a href={url(`projects/${project.id}/`)}>{title}</a>{draft && ' (draft)'}</h3>
     <p>{summary}</p>
     {tools.length > 0 && <p class="tools">{tools.join(', ')}</p>}
-    <!-- Looks like a button; the title link above already covers the whole card. -->
-    <span class="button view" aria-hidden="true">View project <span class="arrow">→</span></span>
+    <!-- Sits above the title link, which covers the whole card. Hidden from screen readers and Tab as it repeats that link. -->
+    <a class="button lift view" href={url(`projects/${project.id}/`)} tabindex="-1" aria-hidden="true">
+      <span class="label">View project</span><span class="arrow">→</span>
+    </a>
   </div>
 </article>
 
@@ -31,7 +33,9 @@ const { title, summary, cover, coverAlt, tools, draft } = project.data;
   p { margin-top: .5rem; max-width: 48ch; }
   .tools { color: var(--muted); font-size: .9375rem; }
   .text > :nth-last-child(2) { margin-bottom: 1.25rem; }
-  .view { margin-top: auto; }
+  .view { position: relative; z-index: 1; margin-top: auto; }
+  .view:hover { text-decoration: none; }
+  .view:hover .label { text-decoration: underline; text-underline-offset: .2em; }
   .arrow { display: inline-block; margin-left: .35rem; transition: translate .2s; }
   .card:hover .arrow, .card:focus-within .arrow { translate: .3rem 0; }
   @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
