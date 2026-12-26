@@ -1,15 +1,15 @@
 ---
 title: Fault-Tolerant Humanoid Walking
-summary: Training a simulated humanoid to keep walking when a leg motor weakens or fails.
+summary: Coming soon. Training a simulated humanoid to keep walking when a leg motor weakens or fails.
 order: 4
 cover: ./cover.png
 coverAlt: Drawing of a humanoid robot walking with one knee motor marked as failed
 status: In progress
 ---
 
-## Status
+## Coming soon
 
-In progress. I'll add videos and results as the project comes together.
+I'm currently working on this project, and I'll add photos, videos and results as it comes together.
 
 ## The goal
 
